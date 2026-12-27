@@ -775,6 +775,85 @@ p {
   color: inherit;
 }
 
+/* Support: Buy Me a Coffee and UPI (QR from tools/upi.py). */
+
+.support-line {
+  margin-top: 28px;
+  color: var(--muted);
+}
+.support {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 20px;
+  margin-top: 20px;
+}
+.coffee {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.coffee:hover {
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+.upi {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+}
+.upi img {
+  width: 112px;
+  height: 112px;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  /* Scanners need dark modules on light, in both themes. */
+  background: #ffffff;
+}
+.upi figcaption {
+  font-size: 0.85rem;
+}
+.upi figcaption span {
+  color: var(--ink);
+  font-weight: 600;
+}
+/* Opens GPay, PhonePe and other UPI apps; phones only, since a computer
+   has nothing to open it with. */
+.upi-pay {
+  display: table;
+  margin-top: 10px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--chip-on);
+  color: var(--on-chip-on);
+  font-weight: 600;
+  text-decoration: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .upi-pay {
+    display: none;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 @media (max-width: 760px) {
   .site-footer {
     margin-top: 88px;
